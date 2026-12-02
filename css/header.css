@@ -1,146 +1,142 @@
-/* header padrão */
+/* header.css */
 
 header {
     width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px); /* Efeito de vidro */
 }
 
 .cabeca {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 24px;
-    background-color: var(--azul-escuro);
-    gap: 20px;
+    padding: 12px 32px;
+    background-color: rgba(20, 26, 46, 0.85); /* Fundo translúcido */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    gap: 24px;
     flex-wrap: wrap;
-}
- 
-.logo {
-    flex-shrink: 0;
 }
 
 .logo img {
-    height: 82px;
+    height: 90px;
+    width: auto;
     display: block;
+    transition: var(--transition);
 }
- 
+
+.logo a:hover img {
+    transform: scale(1.05);
+}
+
 .menu {
     display: flex;
-    gap: 24px;
+    gap: 28px;
     flex-shrink: 0;
 }
- 
+
 .menu a {
-    color: var(--cinza-claro);
-    text-decoration: none;
+    color: var(--text-secondary);
     font-weight: 600;
     font-size: 15px;
-    transition: color 0.2s ease;
+    transition: var(--transition);
+    position: relative;
 }
- 
+
+.menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
 .menu a:hover {
-    color: var(--azul-destaque);
+    color: var(--text-primary);
 }
 
-/* barra pesquisa  */
+.menu a:hover::after {
+    width: 100%;
+}
 
+/* Barra de Pesquisa */
 .search-form {
     flex: 1;
-    max-width: 500px;
+    max-width: 450px;
     min-width: 200px;
     display: flex;
-    background: var(--cinza-nav);
-    border-radius: 20px;
+    background: var(--bg-input);
+    border-radius: 30px;
     overflow: hidden;
-    border: 1px solid var(--azul-destaque);
-    transition: all 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
 }
 
 .search-form:focus-within {
-    border-color: var(--azul-destaque);
-    box-shadow: 0 0 0 3px rgba(77, 111, 255, 0.3);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(77, 111, 255, 0.2);
+    background: var(--bg-card);
 }
- 
+
 .search-form input[type="search"] {
     flex: 1;
-    padding: 8px 14px;
+    padding: 10px 20px;
     border: none;
     background: transparent;
-    color: var(--branco);
+    color: var(--text-primary);
     font-size: 14px;
     outline: none;
-    min-width: 100px;
 }
 
 .search-form input[type="search"]::placeholder {
-    color: var(--cinza-claro);
-    font-size: 13px;
-}
-
-.search-form input[type="search"]:focus {
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
 }
 
 .search-button {
     background: transparent;
     border: none;
-    color: var(--cinza-claro);
-    padding: 8px 14px;
+    color: var(--text-secondary);
+    padding: 8px 20px;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: var(--transition);
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
 }
 
 .search-button:hover {
-    color: var(--branco);
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--primary);
 }
 
-.search-button svg {
-    width: 18px;
-    height: 18px;
-    stroke: currentColor;
-}
-
-/* seletor de regiãopra mudar o tema */
-
+/* Opções (Tema e Região) */
 .opcoes {
     display: flex;
     align-items: center;
     gap: 12px;
     flex-shrink: 0;
 }
- 
-.seletor-regiao {
-    background-color: var(--cinza-nav);
-    color: var(--branco);
-    border: 1px solid var(--azul-destaque);
-    border-radius: 4px;
-    padding: 6px 10px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.3s;
-}
 
-.seletor-regiao:hover {
-    border-color: var(--branco);
-}
- 
+.seletor-regiao,
 .botao-tema {
-    background-color: transparent;
-    color: var(--cinza-claro);
-    border: 1px solid var(--cinza-claro);
-    border-radius: 4px;
-    padding: 6px 12px;
+    background-color: var(--bg-input);
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 8px 14px;
     font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: var(--transition);
 }
 
+.seletor-regiao:hover,
 .botao-tema:hover {
-    background-color: var(--azul-destaque);
-    color: var(--branco);
-    border-color: var(--azul-destaque);
+    background-color: var(--primary);
+    color: var(--text-primary);
+    border-color: var(--primary);
+    transform: translateY(-1px);
 }

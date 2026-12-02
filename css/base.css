@@ -1,21 +1,50 @@
+/* base.css - Variáveis e Reset Global */
 :root {
-    --azul-escuro: #1a2440;
-    --azul-medio: #26315c;
-    --cinza-nav: #3a3f4b;
-    --cinza-claro: #c7c9cf;
-    --branco: #ffffff;
-    --azul-destaque: #4d6fff;
-    --texto-escuro: #1c1c1c;
+    /* Cores de Fundo */
+    --bg-body: #1a2138;        /* Fundo geral do site (Azul muito escuro) */
+    --bg-header: #141a2e;      /* Fundo do header (Mais escuro que o body) */
+    --bg-card: #232b45;        /* Fundo dos cards (Um tom acima do body) */
+    --bg-input: #2d3653;       /* Fundo de inputs e botões secundários */
+    
+    /* Cores de Texto */
+    --text-primary: #ffffff;
+    --text-secondary: #a0aec0; /* Cinza azulado claro */
+    --text-muted: #718096;     /* Cinza mais escuro para datas */
+    
+    /* Cores de Destaque */
+    --primary: #4d6fff;        /* Azul principal */
+    --primary-hover: #3a5bd9;
+    --success: #10b981;        /* Verde Esmeralda (Descontos) */
+    --warning: #f59e0b;        /* Laranja/Amarelo (Estrelas) */
+    --danger: #ef4444;         /* Vermelho (Erros) */
+    
+    /* Efeitos */
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 20px rgba(77, 111, 255, 0.15);
+    --border-radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
- 
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background-color: var(--azul-medio);
-    color: var(--texto-escuro);
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
 }

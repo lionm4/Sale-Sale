@@ -1,7 +1,7 @@
-/* homepage com as promoções em destaque */
+/* home.css */
 
 .promocoes {
-    padding: 40px 24px;
+    padding: 40px 32px;
     max-width: 1400px;
     margin: 0 auto;
 }
@@ -10,120 +10,135 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    margin-bottom: 32px;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 20px;
 }
 
 .promocoes-header h2 {
-    color: var(--branco);
+    color: var(--text-primary);
     font-size: 28px;
     font-weight: 700;
-    margin: 0;
+    letter-spacing: -0.5px;
 }
 
-/* filtro: mais avaliados etc */
-
+/* Filtros */
 .promocoes-filtros {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
+    background: var(--bg-card);
+    padding: 6px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .promocoes-filtros span {
-    padding: 6px 16px;
+    padding: 8px 18px;
     border-radius: 20px;
     font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
-    color: var(--cinza-claro);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid transparent;
+    transition: var(--transition);
+    color: var(--text-secondary);
     user-select: none;
 }
 
-.promocoes-filtros span:hover {
-    background: rgba(255, 255, 255, 0.1);
-    transform: translateY(-1px);
+.promocoes-filtros span:hover:not(.filtro-ativo) {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
 }
 
 .promocoes-filtros .filtro-ativo {
-    background: var(--azul-destaque) !important;
-    color: var(--branco) !important;
-    border-color: var(--azul-destaque) !important;
-    box-shadow: 0 2px 10px rgba(77, 111, 255, 0.3);
+    background: var(--primary);
+    color: var(--text-primary);
+    box-shadow: 0 4px 12px rgba(77, 111, 255, 0.3);
 }
 
-.promocoes-filtros .filtro-inativo {
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--cinza-claro);
-}
-
-/* os caixas, os containers*/
-
+/* Grid de Cards */
 .promocoes-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
     margin-top: 10px;
 }
 
 .promocao-card {
-    background: var(--cinza-nav);
-    border-radius: 8px;
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
     overflow: hidden;
-    transition: all 0.3s;
+    transition: var(--transition);
     cursor: pointer;
-    border: 1px solid transparent;
-    animation: fadeInUp 0.6s ease forwards;
-    opacity: 0;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
 }
 
 .promocao-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--azul-destaque);
-    box-shadow: 0 8px 25px rgba(77, 111, 255, 0.2);
+    transform: translateY(-6px);
+    border-color: rgba(77, 111, 255, 0.5);
+    box-shadow: var(--shadow-md), var(--shadow-glow);
 }
 
+/* Imagem do Card */
 .promocao-imagem {
     position: relative;
     overflow: hidden;
-    background: #1a1a2e;
+    background: linear-gradient(135deg, #1e2438 0%, #2a3450 100%); /* Placeholder caso não tenha imagem */
     aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ícone de controle no placeholder (caso a API não traga imagem) */
+.promocao-imagem:empty::after {
+    content: '🎮';
+    font-size: 40px;
+    opacity: 0.3;
 }
 
 .promocao-imagem img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s;
+    transition: transform 0.5s ease;
 }
 
 .promocao-card:hover .promocao-imagem img {
-    transform: scale(1.05);
+    transform: scale(1.08);
 }
 
+/* Tag de Desconto */
 .promocao-desconto {
     position: absolute;
-    top: 10px;
-    right: 10px;
-    background: #48bb78;
-    color: var(--branco);
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 700;
+    top: 12px;
+    right: 12px;
+    background: var(--success);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+    backdrop-filter: blur(4px);
 }
 
+/* Informações do Card */
 .promocao-info {
-    padding: 12px 15px 15px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .promocao-titulo {
-    color: var(--branco);
+    color: var(--text-primary);
     font-size: 15px;
     font-weight: 600;
-    margin: 0 0 8px 0;
+    margin: 0 0 12px 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -132,65 +147,69 @@
 .promocao-precos {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
+    gap: 10px;
+    margin-bottom: 12px;
 }
 
 .preco-antigo {
-    color: #a0aec0;
+    color: var(--text-muted);
     text-decoration: line-through;
     font-size: 13px;
 }
 
+.preco-atual {
+    color: var(--success);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* Badge de Lojas */
 .promocao-lojas-badge {
-    margin-top: 8px;
-    padding: 4px 10px;
-    background: rgba(77, 111, 255, 0.15);
-    border: 1px solid rgba(77, 111, 255, 0.3);
-    border-radius: 12px;
+    margin-top: auto; /* Empurra o badge para o final do card */
+    padding: 6px 12px;
+    background: rgba(77, 111, 255, 0.1);
+    border: 1px solid rgba(77, 111, 255, 0.2);
+    border-radius: 20px;
     font-size: 11px;
     font-weight: 600;
-    color: var(--cinza-claro);
+    color: var(--text-secondary);
     text-align: center;
     display: block;
+    transition: var(--transition);
 }
 
 .promocao-card:hover .promocao-lojas-badge {
-    background: rgba(77, 111, 255, 0.25);
-    border-color: var(--azul-destaque);
-    color: var(--branco);
+    background: rgba(77, 111, 255, 0.2);
+    border-color: rgba(77, 111, 255, 0.4);
+    color: var(--text-primary);
 }
 
-.preco-atual {
-    color: #48bb78;
-    font-size: 20px;
-    font-weight: 700;
-}
-
+/* Meta (Rating e Data) */
 .promocao-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 12px;
-    color: var(--cinza-claro);
+    color: var(--text-muted);
+    margin-top: 12px;
 }
 
 .promocao-rating {
-    color: #f6ad55;
+    color: var(--warning);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
 }
 
-.promocao-data {
-    font-size: 11px;
-    opacity: 0.7;
-}
-
-/* sinalizadores */
-
+/* Loading e Erro */
 .promocoes-container .loading {
     text-align: center;
-    color: var(--cinza-claro);
+    color: var(--text-secondary);
     padding: 60px 0;
     font-size: 16px;
+    grid-column: 1 / -1; /* Ocupa a linha toda no grid */
 }
 
 .promocoes-container .loading::after {
@@ -205,54 +224,26 @@
     80%, 100% { content: '...'; }
 }
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 .erro-promocoes {
     text-align: center;
-    color: #fc8181;
+    color: var(--danger);
     padding: 40px 0;
+    grid-column: 1 / -1;
 }
 
 .btn-recarregar {
-    background: var(--azul-destaque);
-    color: var(--branco);
+    background: var(--primary);
+    color: var(--text-primary);
     border: none;
-    padding: 8px 20px;
-    border-radius: 6px;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600;
     cursor: pointer;
-    margin-top: 10px;
-    transition: all 0.3s;
+    margin-top: 16px;
+    transition: var(--transition);
 }
 
 .btn-recarregar:hover {
-    background: #3a5bd9;
+    background: var(--primary-hover);
     transform: scale(1.05);
-}
-
-/*  */
-.promocoes-container::-webkit-scrollbar {
-    width: 8px;
-}
-
-.promocoes-container::-webkit-scrollbar-track {
-    background: var(--azul-escuro);
-    border-radius: 4px;
-}
-
-.promocoes-container::-webkit-scrollbar-thumb {
-    background: var(--azul-destaque);
-    border-radius: 4px;
-}
-
-.promocoes-container::-webkit-scrollbar-thumb:hover {
-    background: #3a5bd9;
 }

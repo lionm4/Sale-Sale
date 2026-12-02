@@ -1,143 +1,252 @@
-.lojas-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 20px;
+/* detalhes.css */
+
+main.detalhes-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
 }
 
-/* Card base */
+/* Card Principal do Jogo (Hero) */
+.game-hero {
+    display: flex;
+    gap: 32px;
+    background: var(--bg-card);
+    padding: 32px;
+    border-radius: var(--border-radius);
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: var(--shadow-sm);
+}
+
+.game-hero-img {
+    width: 240px;
+    height: auto;
+    border-radius: 12px;
+    flex-shrink: 0;
+    object-fit: cover;
+    box-shadow: var(--shadow-md);
+    background: var(--bg-input); /* Fundo caso a imagem não carregue */
+}
+
+.game-hero-info {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.game-hero-info h1 {
+    color: var(--text-primary);
+    margin: 0 0 16px 0;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.game-hero-info p {
+    color: var(--text-secondary);
+    margin: 0 0 16px 0;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.game-id {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    background: var(--bg-input);
+    padding: 4px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    width: fit-content;
+}
+
+/* Título da seção de preços */
+.section-title {
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Grid de Lojas */
+.lojas-grid {
+    display: grid;
+    /* auto-fit faz com que os cards se ajustem ao espaço disponível */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+    gap: 24px;
+    margin-bottom: 40px;
+    justify-content: center; /* Centraliza os cards na tela */
+    max-width: 800px; /* Impede que os cards fiquem gigantes e esticados */
+    margin-left: auto; /* Centraliza o bloco do grid na página */
+    margin-right: auto;
+}
+
 .loja-card {
-    background: #3a3f4b;
-    padding: 20px;
-    border-radius: 8px;
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    border: 2px solid rgba(255, 255, 255, 0.05);
-    transition: all 0.3s ease;
+    transition: var(--transition);
     position: relative;
+    box-shadow: var(--shadow-sm);
 }
 
 .loja-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--azul-destaque);
+    transform: translateY(-5px);
+    border-color: rgba(77, 111, 255, 0.5);
+    box-shadow: var(--shadow-md), var(--shadow-glow);
 }
 
-/* Ícone da loja */
-.loja-card img {
-    width: 50px;
-    height: 50px;
-    object-fit: contain;
-    margin-bottom: 10px;
+/* Estilo especial para a loja com melhor preço */
+.loja-card.melhor-preco {
+    border: 2px solid var(--success);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, var(--bg-card) 100%);
 }
 
-/* Nome da loja */
-.loja-card h3 {
-    color: white;
-    margin: 0 0 10px 0;
-    font-size: 16px;
-}
-
-/* Preço */
-.loja-card .preco {
-    color: #48bb78;
-    font-size: 24px;
+.badge-melhor-preco {
+    position: absolute;
+    top: -12px;
+    background: var(--success);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
     font-weight: 700;
-    margin: 0;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+}
+
+.loja-card img {
+    height: 48px;
+    width: auto;
+    margin-bottom: 16px;
+    object-fit: contain;
+}
+
+.loja-card h3 {
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+}
+
+.loja-card .preco {
+    color: var(--success);
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.5px;
 }
 
 .loja-card .link-oferta {
-    display: inline-block;
-    margin-top: 14px;
-    padding: 9px 14px;
-    border-radius: 6px;
-    background: var(--azul-destaque);
-    color: white;
-    font-weight: 600;
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: #fff;
     text-decoration: none;
-    transition: filter 0.2s ease, transform 0.2s ease;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: var(--transition);
+    margin-top: auto; /* Empurra para o fundo */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
 }
 
 .loja-card .link-oferta:hover {
-    filter: brightness(1.1);
-    transform: translateY(-1px);
+    background: var(--primary-hover);
+    transform: scale(1.02);
 }
 
-.loja-card .link-oferta:focus-visible {
-    outline: 2px solid white;
-    outline-offset: 3px;
-}
-
-/* ============================================
-   DESTAQUE DO MELHOR PREÇO
-   ============================================ */
-
-.loja-card.melhor-preco {
-    background: rgba(72, 187, 120, 0.1);
-    border-color: #48bb78;
-    box-shadow: 0 0 30px rgba(72, 187, 120, 0.2);
-    transform: scale(1.03);
-}
-
-.loja-card.melhor-preco:hover {
-    transform: scale(1.05) translateY(-3px);
-    box-shadow: 0 0 40px rgba(72, 187, 120, 0.3);
-}
-
-/* Badge "Melhor Preço" */
-.badge-melhor-preco {
+.loja-card .link-oferta::after {
+    content: 'Visitar loja'; /* Coloca o texto de volta */
     position: absolute;
-    top: -10px;
-    right: 10px;
-    background: #48bb78;
-    color: white;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 11px;
-    font-weight: 700;
-    box-shadow: 0 2px 8px rgba(72, 187, 120, 0.4);
-    animation: pulse-melhor 2s ease-in-out infinite;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 0;
+    width: 80%; /* Largura do botão visual */
+    text-align: center;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition);
 }
 
-/* Animação de destaque */
-@keyframes pulse-melhor {
-    0%, 100% {
-        box-shadow: 0 2px 8px rgba(72, 187, 120, 0.4);
-    }
-    50% {
-        box-shadow: 0 2px 16px rgba(72, 187, 120, 0.7);
-    }
+.loja-card:hover .link-oferta::after {
+    background: var(--primary-hover);
+    transform: translateX(-50%) scale(1.02);
 }
 
-/* Preço no card destacado */
-.loja-card.melhor-preco .preco {
+
+/* Botão Voltar */
+.btn-voltar-wrapper {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn-voltar {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--bg-input);
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-voltar:hover {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+}
+
+/* Mensagens de Erro (centralizadas) */
+.erro-container {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.erro-container h2 {
+    color: var(--text-primary);
     font-size: 28px;
-    color: #48bb78;
+    margin-bottom: 12px;
 }
 
-/* Responsividade */
-@media (max-width: 768px) {
-    .lojas-grid {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 15px;
-    }
-    
-    .loja-card {
-        padding: 15px;
-    }
-    
-    .loja-card img {
-        width: 40px;
-        height: 40px;
-    }
-    
-    .loja-card .preco {
-        font-size: 20px;
-    }
-    
-    .loja-card.melhor-preco .preco {
-        font-size: 22px;
-    }
-    
-    .badge-melhor-preco {
-        font-size: 10px;
-        padding: 2px 8px;
-    }
+.erro-container p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    margin-bottom: 24px;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
 }

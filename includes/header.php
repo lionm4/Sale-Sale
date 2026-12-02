@@ -5,9 +5,8 @@
             </div>
 
             <nav class="menu">
-                <a href="index.php">Homepage</a>
-                <a href="news.php">News</a>
-                <a href="compare.php">Compare</a>
+                <a href="index.php">Página Inicial</a>
+                <a href="compare.php">Sobre nós</a>
             </nav>
 
             <form id="formBusca" class="search-form">

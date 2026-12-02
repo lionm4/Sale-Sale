@@ -1,4 +1,4 @@
-let filtroAtual = 'Mais avaliados';
+let filtroAtual = 'Mais Descontos';
 const cacheDetalhes = new Map();
 const CACHE_TTL = 5 * 60 * 1000;
 const LOJAS_PERMITIDAS = ['1', '25', '27', '29'];
@@ -44,7 +44,7 @@ async function buscarDetalhesComCache(gameID) {
 
 
 
-export async function buscarPromocoes(filtro = 'Mais avaliados') {
+export async function buscarPromocoes(filtro = 'Mais Descontos') {
     const sectionPromocoes = document.querySelector('.promocoes');
     let container = sectionPromocoes.querySelector('.promocoes-container');
 
@@ -233,7 +233,7 @@ export function filtrarPromocoes(filtro, event) {
 
 export function initPromocoes() {
     if (document.querySelector('.promocoes')) {
-        buscarPromocoes('Mais avaliados');
+        buscarPromocoes('Mais Descontos');
 
         document.querySelectorAll('.promocoes-filtros span').forEach(el => {
             el.addEventListener('click', function (event) {

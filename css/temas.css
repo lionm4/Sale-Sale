@@ -1,108 +1,53 @@
-/* temas */
+/* temas.css - Tema Claro */
 
 body.tema-claro {
-    --azul-escuro: #c7c9cf;
-    --azul-medio: #ffffff;
-    --texto-escuro: #1a2440;
-    --cinza-claro: #1a2440;
+    /* Sobrescrevendo as variáveis do base.css */
+    --bg-body: #f3f4f6;        
+    --bg-header: #ffffff;      
+    --bg-card: #ffffff;        
+    --bg-input: #e5e7eb;       
+    
+    --text-primary: #111827;   
+    --text-secondary: #4b5563; 
+    --text-muted: #9ca3af;     
+    
+    --primary: #4d6fff;
+    --primary-hover: #3a5bd9;
+    --success: #059669;        
+    --warning: #d97706;
+    --danger: #dc2626;
+    
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-glow: 0 0 20px rgba(77, 111, 255, 0.1);
 }
 
-/* tema claro / header */
+/* Ajustes específicos do Header no tema claro */
+body.tema-claro .cabeca {
+    background-color: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
 body.tema-claro .search-form {
-    background: var(--branco);
-    border-color: #d1d5db;
+    border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 body.tema-claro .search-form:focus-within {
-    border-color: var(--azul-destaque);
-    box-shadow: 0 0 0 3px rgba(77, 111, 255, 0.2);
-}
-
-body.tema-claro .search-form input[type="search"] {
-    color: var(--texto-escuro);
-}
-
-body.tema-claro .search-form input[type="search"]::placeholder {
-    color: #9ca3af;
-}
-
-body.tema-claro .search-button {
-    color: #6b7280;
-}
-
-body.tema-claro .search-button:hover {
-    color: var(--texto-escuro);
-    background: rgba(0, 0, 0, 0.05);
-}
-
-body.tema-claro .seletor-regiao {
-    background-color: var(--branco);
-    color: var(--texto-escuro);
-    border-color: #d1d5db;
-}
-
-body.tema-claro .botao-tema {
-    color: var(--texto-escuro);
-    border-color: #d1d5db;
-}
-
-body.tema-claro .botao-tema:hover {
-    background-color: var(--azul-destaque);
-    color: var(--branco);
-    border-color: var(--azul-destaque);
-}
-
-/* Tema claro - Resultados da busca */
-body.tema-claro #resultado > div {
-    background: rgba(0, 0, 0, 0.02);
-    border-color: rgba(0, 0, 0, 0.05);
-}
-
-body.tema-claro #resultado > div:hover {
-    background: rgba(0, 0, 0, 0.05);
-    border-color: var(--azul-destaque);
-}
-
-body.tema-claro #resultado > div h3 {
-    color: var(--texto-escuro);
-}
-
-body.tema-claro #resultado > div p {
-    color: #6b7280;
-}
-
-/* tema claro / ´promoções */
-body.tema-claro .promocao-card {
     background: #ffffff;
-    border-color: #e2e8f0;
 }
 
-body.tema-claro .promocao-card:hover {
-    border-color: var(--azul-destaque);
+/* Ajuste do fundo das imagens no tema claro */
+body.tema-claro .promocao-imagem,
+body.tema-claro .detalhe-imagem-wrapper {
+    background: #e5e7eb;
 }
 
-body.tema-claro .promocao-titulo {
-    color: var(--texto-escuro);
+/* Ajuste dos cards de loja no tema claro */
+body.tema-claro .loja-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-body.tema-claro .preco-antigo {
-    color: #a0aec0;
-}
-
-body.tema-claro .promocao-imagem {
-    background: #f7fafc;
-}
-
-body.tema-claro .promocoes-filtros span {
-    background: rgba(0, 0, 0, 0.05);
-    color: #4a5568;
-}
-
-body.tema-claro .promocoes-filtros span:hover {
-    background: rgba(0, 0, 0, 0.08);
-}
-
-body.tema-claro .promocoes-filtros .filtro-ativo {
-    background: var(--azul-destaque) !important;
-    color: var(--branco) !important;
+body.tema-claro .loja-card:hover {
+    border-color: var(--primary);
 }

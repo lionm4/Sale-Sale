@@ -1,107 +1,104 @@
-/* busca estilizado steam */
+/* busca.css - Resultados da Barra de Pesquisa */
 
 #resultado {
-    max-width: 900px;
-    margin: 8px 450px 8px auto !important;
-    padding: 0 20px;
+    max-width: 1200px;
+    margin: 20px auto; /* Centralizado e com margem no topo */
+    padding: 0 32px;
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    color: var(--cinza-claro);
-    font-size: 12px;
-    text-align: right !important;
+    gap: 12px; /* Espaço entre os resultados */
     min-height: 20px;
 }
 
+/* Card individual do resultado */
 #resultado > div {
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--bg-card);
     border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 3px;
-    padding: 5px 10px;
+    border-radius: var(--border-radius); /* Usa o raio global (12px) */
+    padding: 12px 20px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    transition: all 0.15s;
+    gap: 20px;
+    transition: var(--transition);
     cursor: pointer;
-    text-align: left;
-    max-width: 100%;
+    box-shadow: var(--shadow-sm);
 }
 
 #resultado > div:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: var(--azul-destaque);
-    transform: translateX(3px);
+    transform: translateY(-2px);
+    border-color: rgba(77, 111, 255, 0.5);
+    box-shadow: var(--shadow-md), var(--shadow-glow);
 }
 
+/* Imagem do jogo no resultado (Aumentada) */
 #resultado > div img {
-    width: 50px;
-    height: 28px;
+    width: 120px;  /* Bem maior que os 50px antigos */
+    height: 68px;  /* Proporção 16:9 */
     object-fit: cover;
-    border-radius: 3px;
+    border-radius: 8px;
     flex-shrink: 0;
+    background: var(--bg-input); /* Fundo caso a imagem não carregue */
 }
 
-.badge-lojas {
-    background: rgba(77, 111, 255, 0.8);
-    color: white;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 10px;
-    font-weight: 600;
-    margin-left: auto;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-#resultado > div:hover .badge-lojas {
-    background: var(--azul-destaque);
-}
-
+/* Título do jogo */
 #resultado > div h3 {
     margin: 0;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--branco);
+    font-size: 18px; /* Aumentado */
+    font-weight: 600;
+    color: var(--text-primary);
     flex: 1;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    min-width: 0;
 }
 
+/* Informações de preço */
 #resultado > div p {
     margin: 0;
-    font-size: 11px;
-    color: var(--cinza-claro);
+    font-size: 14px;
+    color: var(--text-secondary);
     white-space: nowrap;
     flex-shrink: 0;
 }
 
 #resultado > div p strong {
-    color: #48bb78;
+    color: var(--success); /* Usa o verde esmeralda global */
+    font-weight: 700;
+}
+
+/* Badge de lojas no resultado */
+.badge-lojas {
+    background: rgba(77, 111, 255, 0.15);
+    border: 1px solid rgba(77, 111, 255, 0.3);
+    color: var(--text-secondary);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
     font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: var(--transition);
 }
 
-/* mensagens da busca */
-#resultado:empty::before {
-    content: "";
+#resultado > div:hover .badge-lojas {
+    background: rgba(77, 111, 255, 0.25);
+    border-color: var(--primary);
+    color: var(--text-primary);
 }
 
-#resultado:contains("Buscando"),
-#resultado:contains("Digite pelo menos"),
-#resultado:contains("Nenhum jogo"),
-#resultado:contains("Por favor") {
-    font-size: 13px;
-    padding: 8px 0;
-    color: var(--cinza-claro);
+/* Mensagens de sistema (Buscando, Nenhum jogo, etc) */
+#resultado > p {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+    padding: 20px 0;
 }
 
-/* animação de loading */
+#resultado > p.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
 @keyframes pulse {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.5; }
-}
-
-#resultado:has(> :contains("Buscando")) {
-    animation: pulse 1.5s ease-in-out infinite;
 }
